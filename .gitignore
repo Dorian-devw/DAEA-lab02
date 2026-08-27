@@ -1,0 +1,47 @@
+## Visual Studio & .NET / WPF Ignore Rules
+
+# Build results
+[Bb]in/
+[Bb]uild/
+[Oo]bj/
+[Oo]ut/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Visual Studio Bug fix)
+*.userprefs
+
+# Mono auto generated files
+mono_crash.*
+
+# Windows image cache
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+[Dd]esktop.ini
+
+# Visual Studio Code
+.vscode/
+
+# JetBrains Rider / Resharper
+.idea/
+*_Resharper*
+
+# NuGet Packages
+*.nupkg
+packages/
+
+# Log files
+*.log
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp

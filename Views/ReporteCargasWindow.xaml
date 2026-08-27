@@ -1,0 +1,128 @@
+<Window x:Class="daea_lab02_fso.Views.ReporteCargasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        xmlns:vm="clr-namespace:daea_lab02_fso.ViewModels"
+        Title="Laboratorio 02 - DAEA - REPORTE CARGAS" Height="580" Width="820"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Icon="/logo.png">
+    <Window.DataContext>
+        <vm:ReporteCargasViewModel />
+    </Window.DataContext>
+
+    <Border Background="#1E1F29" CornerRadius="12" BorderBrush="#2D3042" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Title Bar -->
+            <Border Grid.Row="0" Background="#181920" CornerRadius="11,11,0,0">
+                <Grid MouseDown="TitleBar_MouseDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                        <Image Source="/logo.png" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Laboratorio 02 - DAEA - REPORTE DE CARGAS (ENTRADAS Y SALIDAS)" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,0">
+                        <Button Click="BtnClose_Click" Width="30" Height="25" Background="Transparent" Foreground="#FF5555" BorderThickness="0" Cursor="Hand" Content="✕" FontSize="13" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1" Margin="25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <fa:ImageAwesome Icon="Archive" Foreground="#FF9F1C" Width="20" Height="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="CONSOLIDADO DE CARGAS - ENTRADAS Y SALIDAS" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Stat Cards -->
+                <Grid Grid.Row="1" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#282A36" CornerRadius="8" Padding="15,10" BorderBrush="#00E5FF" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Total Peso Ingresos" Foreground="#8888AA" FontSize="11" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="{Binding TotalPesoIngresos, StringFormat={}{0:N2} kg}" Foreground="#00E5FF" FontSize="18" FontWeight="Bold"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="#282A36" CornerRadius="8" Padding="15,10" BorderBrush="#FF9F1C" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="Total Peso Salidas" Foreground="#8888AA" FontSize="11" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="{Binding TotalPesoSalidas, StringFormat={}{0:N2} kg}" Foreground="#FF9F1C" FontSize="18" FontWeight="Bold"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <DataGrid Grid.Row="2" ItemsSource="{Binding ListaCargas}" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" IsReadOnly="True"
+                          Background="#181920" Foreground="#FFFFFF" RowBackground="#282A36" 
+                          AlternatingRowBackground="#21232F" HorizontalGridLinesBrush="#3D415A" 
+                          VerticalGridLinesBrush="#3D415A" BorderThickness="1" BorderBrush="#3D415A" HeadersVisibility="Column">
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#181920"/>
+                            <Setter Property="Foreground" Value="#00E5FF"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                            <Setter Property="BorderBrush" Value="#3D415A"/>
+                        </Style>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="10,6"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                            <ContentPresenter VerticalAlignment="Center" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#3D415A"/>
+                                    <Setter Property="Foreground" Value="#00E5FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Operación" Binding="{Binding TipoOperacion}" Width="100"/>
+                        <DataGridTextColumn Header="Placa" Binding="{Binding Placa}" Width="100"/>
+                        <DataGridTextColumn Header="Conductor" Binding="{Binding Conductor}" Width="180"/>
+                        <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="160"/>
+                        <DataGridTextColumn Header="Producto" Binding="{Binding Producto}" Width="140"/>
+                        <DataGridTextColumn Header="Peso (kg)" Binding="{Binding PesoKg, StringFormat={}{0:N2}}" Width="110"/>
+                        <DataGridTextColumn Header="Fecha / Hora" Binding="{Binding FechaHora, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

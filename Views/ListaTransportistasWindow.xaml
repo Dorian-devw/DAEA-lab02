@@ -1,0 +1,98 @@
+<Window x:Class="daea_lab02_fso.Views.ListaTransportistasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        xmlns:vm="clr-namespace:daea_lab02_fso.ViewModels"
+        Title="Laboratorio 02 - DAEA - TRANSPORTISTAS" Height="520" Width="720"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Icon="/logo.png">
+    <Window.DataContext>
+        <vm:TransportistasViewModel />
+    </Window.DataContext>
+
+    <Border Background="#1E1F29" CornerRadius="12" BorderBrush="#2D3042" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Title Bar -->
+            <Border Grid.Row="0" Background="#181920" CornerRadius="11,11,0,0">
+                <Grid MouseDown="TitleBar_MouseDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                        <Image Source="/logo.png" Width="18" Height="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Laboratorio 02 - DAEA - EMPRESAS TRANSPORTISTAS" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,10,0">
+                        <Button Click="BtnClose_Click" Width="30" Height="25" Background="Transparent" Foreground="#FF5555" BorderThickness="0" Cursor="Hand" Content="✕" FontSize="13" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1" Margin="25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <fa:ImageAwesome Icon="Truck" Foreground="#FF2A7A" Width="20" Height="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="DIRECTORIO DE EMPRESAS TRANSPORTISTAS" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Transportistas}" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" IsReadOnly="True"
+                          Background="#181920" Foreground="#FFFFFF" RowBackground="#282A36" 
+                          AlternatingRowBackground="#21232F" HorizontalGridLinesBrush="#3D415A" 
+                          VerticalGridLinesBrush="#3D415A" BorderThickness="1" BorderBrush="#3D415A" HeadersVisibility="Column">
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#181920"/>
+                            <Setter Property="Foreground" Value="#00E5FF"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                            <Setter Property="BorderBrush" Value="#3D415A"/>
+                        </Style>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="10,6"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                            <ContentPresenter VerticalAlignment="Center" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#3D415A"/>
+                                    <Setter Property="Foreground" Value="#00E5FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="RUC" Binding="{Binding Ruc}" Width="120"/>
+                        <DataGridTextColumn Header="Razón Social" Binding="{Binding RazonSocial}" Width="200"/>
+                        <DataGridTextColumn Header="Teléfono" Binding="{Binding Telefono}" Width="120"/>
+                        <DataGridTextColumn Header="Dirección" Binding="{Binding Direccion}" Width="*"/>
+                        <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
